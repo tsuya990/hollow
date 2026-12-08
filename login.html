@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · HOLLOW GANG</title>
+  <style>
+    :root {
+      --bg: #0a0a0b; --panel: #101012; --field: #17171a; --line: #2a2a31;
+      --text: #ececef; --muted: #7c7c88; --accent: #7c5cff; --accent-soft: #a592ff;
+      --danger: #ef4444; --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      display: grid; place-items: center; padding: 24px;
+    }
+    .card {
+      width: 100%; max-width: 400px; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 14px; padding: 32px;
+    }
+    .brand { font-weight: 700; letter-spacing: .18em; font-size: 13px; color: var(--accent-soft); }
+    h1 { font-size: 22px; margin: 10px 0 4px; letter-spacing: -.01em; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 16px 0 6px; }
+    .input-wrap { position: relative; }
+    input {
+      width: 100%; background: var(--field); color: var(--text);
+      border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px;
+      font-size: 15px; outline: none; transition: border-color .15s;
+    }
+    input:focus { border-color: var(--accent); }
+    .toggle {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      background: none; border: 0; color: var(--muted); font-size: 12px; cursor: pointer; padding: 6px;
+    }
+    .toggle:hover { color: var(--text); }
+    .primary {
+      width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 8px;
+      background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: opacity .15s;
+    }
+    .primary:hover { opacity: .9; }
+    .primary:disabled { opacity: .5; cursor: not-allowed; }
+    .row { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 13px; }
+    .link { background: none; border: 0; padding: 0; color: var(--accent-soft); cursor: pointer; font-size: 13px; }
+    .link:hover { text-decoration: underline; }
+    .msg { margin-top: 16px; padding: 10px 12px; border-radius: 8px; font-size: 13px; display: none; }
+    .msg.error { display: block; background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.35); color: #fca5a5; }
+    .msg.success { display: block; background: rgba(34,197,94,.1); border: 1px solid rgba(34,197,94,.35); color: #86efac; }
+    .hidden { display: none; }
+    .foot { margin-top: 22px; text-align: center; font-size: 13px; color: var(--muted); }
+    .config-warning {
+      max-width: 400px; margin-bottom: 16px; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid rgba(239,68,68,.35); background: rgba(239,68,68,.1); color: #fca5a5; font-size: 13px;
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">HOLLOW GANG</div>
+    <h1 id="title">Welcome back</h1>
+    <p class="sub" id="subtitle">Sign in to your account.</p>
+
+    <form id="auth-form" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required />
+
+      <div id="password-block">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8" />
+          <button type="button" class="toggle" id="toggle-password" aria-label="Show password">Show</button>
+        </div>
+      </div>
+
+      <div id="confirm-block" class="hidden">
+        <label for="confirm">Confirm password</label>
+        <input id="confirm" name="confirm" type="password" autocomplete="new-password" />
+      </div>
+
+      <button class="primary" id="submit" type="submit">Sign in</button>
+
+      <div class="row" id="forgot-row">
+        <span></span>
+        <button type="button" class="link" id="show-forgot">Forgot password?</button>
+      </div>
+
+      <div class="msg" id="message" role="alert" aria-live="polite"></div>
+    </form>
+
+    <div class="foot">
+      <span id="switch-text">No account yet?</span>
+      <button type="button" class="link" id="switch-mode">Create one</button>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>
